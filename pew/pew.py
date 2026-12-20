@@ -304,9 +304,11 @@ def showvirtualenv(env):
     version = ' - '.join((version.out + version.err).splitlines())
     print(env, ': ', version, sep='')
     print(textwrap.fill(' '.join(pkgs),
-                        width=columns-l,
+                        width=max(columns, l + 1),
                         initial_indent=(l * ' '),
-                        subsequent_indent=(l * ' ')), '\n')
+                        subsequent_indent=(l * ' '),
+                        break_long_words=False,
+                        break_on_hyphens=False), '\n')
 
 
 def show_cmd(argv):
