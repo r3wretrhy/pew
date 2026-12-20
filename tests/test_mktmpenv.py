@@ -31,3 +31,12 @@ def test_mktmpenv_autodeletes(workon_home):
     invoke('mktmpenv', '-d' if platform == 'win32' else '')
     envs2 = set(invoke('ls').out.split())
     assert envs == envs2
+
+
+@skip_windows(reason='cannot supply stdin to powershell')
+def test_mktmpenv_propagates_exit_code(workon_home):
+    envs_before = set(invoke('ls').out.split())
+    result = invoke('mktmpenv', inp='exit 42')
+    assert result.returncode == 42
+    envs_after = set(invoke('ls').out.split())
+    assert envs_after == envs_before

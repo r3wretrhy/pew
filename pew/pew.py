@@ -612,7 +612,8 @@ def mktmpenv_cmd(argv):
             # only used for testing on windows
             shell(env)
     finally:
-        return rmvirtualenvs([env])
+        rm_error = rmvirtualenvs([env])
+    return rm_error
 
 
 def wipeenv_cmd(argv):
