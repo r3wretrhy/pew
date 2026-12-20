@@ -388,7 +388,7 @@ def sitepackages_dir(env=os.environ.get('VIRTUAL_ENV')):
     else:
         env_python = workon_home / env / env_bin_dir / 'python'
         return Path(invoke(str(env_python), '-c',
-            'from distutils.sysconfig import get_python_lib; print(get_python_lib())').out)
+            'import sysconfig; print(sysconfig.get_path("purelib"))').out)
 
 
 def add_cmd(argv):
